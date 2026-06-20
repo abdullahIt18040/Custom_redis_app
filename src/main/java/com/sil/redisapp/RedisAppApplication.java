@@ -4,6 +4,7 @@ import com.sil.redisapp.services.ProductServices;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -21,6 +22,9 @@ public class RedisAppApplication  implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+
+
+
 //        var valops = redisTemplate.opsForValue();
 //        valops.set("key","value");
         System.out.println(productServices.fetchProductById(1));

@@ -22,7 +22,7 @@ class ProductKeyGen{
 @RequiredArgsConstructor
 public class ProductServices {
     private final ProductRepo productRepo;
-   @RedisCashAble(cacheName = "product",Key = "@productKeyGen.generateKey(#id)",ttl = 5,timeUnit = TimeUnit.SECONDS)
+   @RedisCashAble(cacheName = "product",Key = "@productKeyGen.generateKey(#id)")
     public Product fetchProductById(Integer id)
     {
 

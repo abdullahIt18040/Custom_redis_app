@@ -17,12 +17,20 @@ import org.springframework.expression.spel.support.StandardEvaluationContext;
 import org.springframework.stereotype.Component;
 
 @Aspect
-@Component
-@RequiredArgsConstructor
-public class RedisCacheableProcessor  implements ApplicationContextAware {
+
+
+public class RedisCacheableProcessor   {
     private  static final String KEY_SEPARATOR = ":";
     private final RedisTemplate<Object,Object>redisTemplate;
-    private ApplicationContext applicationContext;
+    private final ApplicationContext applicationContext;
+    private final SdlcProRedisPropertise sdlcProRedisPropertise;
+
+    public RedisCacheableProcessor(RedisTemplate<Object, Object> redisTemplate,
+                                   ApplicationContext applicationContext,SdlcProRedisPropertise sdlcProRedisPropertise) {
+        this.redisTemplate = redisTemplate;
+        this.applicationContext = applicationContext;
+        this.sdlcProRedisPropertise =  sdlcProRedisPropertise;
+    }
 
     @Around(value = "@annotation(com.sil.redisapp.annotations.RedisCashAble)")
     public Object cacheableProcessor(ProceedingJoinPoint pjp) throws Throwable {
@@ -43,7 +51,11 @@ public class RedisCacheableProcessor  implements ApplicationContextAware {
       if(ttl>0)
       {
           valforops.set(finalKey,targetValue,ttl,cashAble.timeUnit());
-      }else {
+      }    if (sdlcProRedisPropertise.getDefaultTtl()>0) {
+
+          valforops.set(finalKey,targetValue,sdlcProRedisPropertise.getDefaultTtl(),sdlcProRedisPropertise.getDefaultTimeUnit());
+
+      } else {
           valforops.set(finalKey,targetValue);
       }
 
@@ -63,8 +75,5 @@ public class RedisCacheableProcessor  implements ApplicationContextAware {
         return parser.parseExpression(expression).getValue(context);
     }
 
-    @Override
-    public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-        this.applicationContext = applicationContext;
-    }
+
 }
